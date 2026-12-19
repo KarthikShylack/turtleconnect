@@ -1,114 +1,220 @@
-// MOBILE MENU
+// ===================================
+// TURTLECONNECT - MAIN JAVASCRIPT
+// ===================================
 
-function toggleMenu() {
-    document.getElementById("navMenu").classList.toggle("active");
+
+// 1. SERVICE LIST
+
+const services = [
+    {
+        name: "Electrical",
+        icon: "⚡",
+        description: "Safe and reliable electrical services"
+    },
+    {
+        name: "Plumbing",
+        icon: "🚰",
+        description: "Professional plumbing solutions"
+    },
+    {
+        name: "Painting",
+        icon: "🎨",
+        description: "Beautiful spaces and fresh looks"
+    },
+    {
+        name: "Carpentry",
+        icon: "🪚",
+        description: "Quality woodwork and interiors"
+    },
+    {
+        name: "Builders",
+        icon: "🏗️",
+        description: "Building and construction services"
+    },
+    {
+        name: "UI/UX Design",
+        icon: "💻",
+        description: "Modern and user-friendly designs"
+    },
+    {
+        name: "Graphic Design",
+        icon: "🖌️",
+        description: "Creative designs for your brand"
+    },
+    {
+        name: "Other Services",
+        icon: "🛠️",
+        description: "Explore more professional services"
+    }
+];
+
+
+// 2. DISPLAY SERVICES
+
+const serviceGrid = document.getElementById("serviceGrid");
+
+function displayServices(serviceList) {
+
+    serviceGrid.innerHTML = serviceList.map((service) => {
+
+        const index = services.indexOf(service) + 1;
+
+        return `
+            <div class="service-card">
+
+                <span class="service-number">
+                    ${String(index).padStart(2, "0")}
+                </span>
+
+                <div class="service-icon">
+                    ${service.icon}
+                </div>
+
+                <h3>${service.name}</h3>
+
+                <p>${service.description}</p>
+
+                <button class="explore-btn"
+                    onclick="selectService('${service.name}')">
+                    Explore →
+                </button>
+
+            </div>
+        `;
+
+    }).join("");
+
 }
 
-// SEARCH SERVICES
+displayServices(services);
+
+
+// 3. SERVICE SEARCH
+
+const searchInput = document.getElementById("serviceSearch");
+const searchButton = document.getElementById("searchBtn");
 
 function searchServices() {
 
-    const search = document.getElementById("searchInput").value.trim();
+    const searchValue = searchInput.value.trim().toLowerCase();
 
-    if (search === "") {
-        alert("Please enter a service name.");
+    if (!searchValue) {
+        displayServices(services);
+        document.getElementById("services").scrollIntoView({
+            behavior: "smooth"
+        });
         return;
     }
 
-    const cards = document.querySelectorAll(".service-card");
+    const filteredServices = services.filter(service =>
+        service.name.toLowerCase().includes(searchValue) ||
+        service.description.toLowerCase().includes(searchValue)
+    );
 
-    let found = false;
+    displayServices(filteredServices);
 
-    cards.forEach(card => {
-
-        const name = card.querySelector("h3").innerText.toLowerCase();
-
-        if (name.includes(search.toLowerCase())) {
-            card.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-
-            card.style.outline = "3px solid #7800ed";
-
-            setTimeout(() => {
-                card.style.outline = "none";
-            }, 2000);
-
-            found = true;
-        }
+    document.getElementById("services").scrollIntoView({
+        behavior: "smooth"
     });
 
-    if (!found) {
-        alert("Service not found. Please try another service.");
-    }
 }
 
-// SELECT SERVICE
+searchButton.addEventListener("click", searchServices);
 
-function selectService(service) {
+searchInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchServices();
+    }
+});
 
-    document.getElementById("service").value = service;
 
-    openModal("request");
+// 4. SELECT SERVICE
+
+function selectService(serviceName) {
+
+    alert(
+        "You selected " + serviceName +
+        ". Service connection will be available soon!"
+    );
+
 }
 
-// OPEN MODAL
 
-function openModal(type) {
+// 5. MOBILE NAVIGATION
 
-    const modal = document.getElementById("modal");
-    const title = document.getElementById("modalTitle");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
-    const form = document.getElementById("mainForm");
+menuToggle.addEventListener("click", function() {
 
-    form.reset();
-
-    document.getElementById("formMessage").innerText = "";
-
-    if (type === "login") {
-        title.innerText = "Welcome Back!";
-    }
-
-    else if (type === "register") {
-        title.innerText = "Join Turtle Connect";
-    }
-
-    else if (type === "provider") {
-        title.innerText = "Become a Provider";
-    }
-
-    else {
-        title.innerText = "Request a Service";
-    }
-
-    modal.style.display = "flex";
-}
-
-// CLOSE MODAL
-
-function closeModal() {
-    document.getElementById("modal").style.display = "none";
-}
-
-// CLOSE WHEN CLICK OUTSIDE
-
-window.onclick = function(event) {
-
-    const modal = document.getElementById("modal");
-
-    if (event.target === modal) {
-        closeModal();
-    }
-};
-
-// DEMO FORM ONLY
-
-document.getElementById("mainForm").addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    document.getElementById("formMessage").innerText =
-        "UI Demo only. Database connection is not configured yet.";
+    navLinks.classList.toggle("active");
 
 });
+
+
+// Close mobile menu after clicking a link
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+    });
+
+});
+
+
+// 6. HEADER SCROLL EFFECT
+
+window.addEventListener("scroll", function() {
+
+    const header = document.querySelector(".header");
+
+    if (window.scrollY > 50) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+
+});
+
+
+// 7. SCROLL REVEAL ANIMATION
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(
+    ".service-card, .step-card, .about-content, .provider-content"
+).forEach(element => {
+
+    element.classList.add("reveal");
+
+    observer.observe(element);
+
+});
+
+
+// 8. CURRENT YEAR
+
+document.querySelector(".copyright").innerHTML =
+    `© ${new Date().getFullYear()} TurtleConnect. All rights reserved.`;
+
+
+// ===================================
+// END OF TURTLECONNECT JAVASCRIPT
+// ===================================
