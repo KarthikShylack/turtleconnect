@@ -1,16 +1,24 @@
-## Hi there 👋
+# Turtle Connect
 
-<!--
-**KarthikShylack/karthikshylack** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Connecting people with skilled service providers.
 
-Here are some ideas to get you started:
+## Services
+- Electrical
+- Plumbing
+- Painting
+- Carpentry
+- Builders
+- UI/UX Design
+- Graphic Design
+- Other Services
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Technology
+- HTML
+- CSS
+- JavaScript
+
+## Website
+https://turtleconnect.in
+
+## Contact
+karthikshylack@outlook.com
