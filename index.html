@@ -5,65 +5,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Turtle Connect | Find Your Professional</title>
+    <title>Turtle Connect | Find Professionals</title>
 
-    <meta name="description"
-    content="Find trusted professionals for your service requirements with Turtle Connect.">
+    <meta name="description" content="Connect with skilled professionals through Turtle Connect.">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
 
-    <!-- HEADER -->
+<header class="header">
+    <nav class="navbar">
 
-    <header>
-        <nav class="navbar">
+        <a href="#" class="logo">
+            TURTLE<span>CONNECT.</span>
+        </a>
 
-            <a href="#" class="logo">
-                TURTLE<span>CONNECT.</span>
-            </a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+        </div>
 
-            <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#services">Services</a>
-                <a href="#about">About</a>
-            </div>
+        <div class="nav-actions">
+            <a href="#" class="login">Login</a>
+            <a href="#" class="register">Register</a>
+        </div>
 
-            <div class="nav-buttons">
-                <a href="#" class="login">Login</a>
-                <a href="#" class="register">Register</a>
-            </div>
-
-        </nav>
-    </header>
+    </nav>
+</header>
 
 
-    <!-- HERO SECTION -->
+<main>
 
     <section class="hero" id="home">
 
         <div class="hero-content">
 
-            <p class="tagline">YOUR NEED. OUR CONNECTION.</p>
+            <div class="eyebrow">
+                YOUR NEED. OUR CONNECTION.
+            </div>
 
             <h1>
                 Find the Right<br>
                 <span>Professional.</span>
             </h1>
 
-            <p class="hero-description">
-                Connect with skilled professionals
-                for your home, business and creative needs.
+            <p>
+                Connect with skilled professionals for your
+                home, business and creative needs.
             </p>
 
             <div class="search-box">
 
                 <input
-                type="text"
-                placeholder="What service do you need?">
+                    type="text"
+                    id="serviceSearch"
+                    placeholder="What service do you need?"
+                >
 
-                <button>Search</button>
+                <button id="searchButton">Search</button>
 
             </div>
 
@@ -72,116 +73,118 @@
     </section>
 
 
-    <!-- SERVICES -->
-
     <section class="services" id="services">
 
         <div class="section-heading">
 
-            <p>EXPLORE</p>
+            <span>EXPLORE</span>
 
             <h2>Our Services</h2>
 
-            <span>
+            <p>
                 Find the right expertise for every requirement.
-            </span>
+            </p>
 
         </div>
 
 
         <div class="service-grid">
 
-            <div class="service-card">
+            <a href="#contact" class="service-card">
                 <div class="service-icon">⚡</div>
                 <h3>Electrical</h3>
-            </div>
+            </a>
 
-            <div class="service-card">
+            <a href="#contact" class="service-card">
                 <div class="service-icon">🔧</div>
                 <h3>Plumbing</h3>
-            </div>
+            </a>
 
-            <div class="service-card">
+            <a href="#contact" class="service-card">
                 <div class="service-icon">🎨</div>
                 <h3>Painting</h3>
-            </div>
+            </a>
 
-            <div class="service-card">
+            <a href="#contact" class="service-card">
                 <div class="service-icon">🪚</div>
                 <h3>Carpentry</h3>
-            </div>
+            </a>
 
-            <div class="service-card">
+            <a href="#contact" class="service-card">
                 <div class="service-icon">🏗️</div>
                 <h3>Builders</h3>
-            </div>
+            </a>
 
-            <div class="service-card">
+            <a href="#contact" class="service-card">
                 <div class="service-icon">💻</div>
                 <h3>UI UX Design</h3>
-            </div>
+            </a>
 
-            <div class="service-card">
+            <a href="#contact" class="service-card">
                 <div class="service-icon">🖌️</div>
                 <h3>Graphic Design</h3>
-            </div>
+            </a>
 
-            <div class="service-card">
+            <a href="#contact" class="service-card">
                 <div class="service-icon">＋</div>
                 <h3>Other Services</h3>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="connect" id="contact">
+
+        <div class="connect-content">
+
+            <div>
+                <span class="connect-label">GET STARTED</span>
+
+                <h2>Let's Get Connected.</h2>
+
+                <p>
+                    Looking for a professional or searching for work?
+                    Turtle Connect brings both together.
+                </p>
+            </div>
+
+            <div class="connect-actions">
+
+                <a href="#" class="register">
+                    Find a Professional
+                </a>
+
+                <a href="#" class="provider-button">
+                    Join as a Provider
+                </a>
+
             </div>
 
         </div>
 
     </section>
 
-
-    <!-- CONNECT SECTION -->
-
-    <section class="connect" id="about">
-
-        <h2>Let's Get Connected.</h2>
-
-        <p>
-            Looking for a professional or searching for work?
-            Turtle Connect brings both together.
-        </p>
-
-        <div class="connect-buttons">
-
-            <a href="#" class="register">
-                Find a Professional
-            </a>
-
-            <a href="#" class="outline-button">
-                Join as a Provider
-            </a>
-
-        </div>
-
-    </section>
+</main>
 
 
-    <!-- FOOTER -->
+<footer class="footer">
 
-    <footer>
+    <a href="#" class="logo">
+        TURTLE<span>CONNECT.</span>
+    </a>
 
-        <div class="footer-logo">
-            TURTLE<span>CONNECT.</span>
-        </div>
+    <p>Connecting People. Connecting Skills.</p>
 
-        <p>
-            Connecting People. Connecting Skills.
-        </p>
+    <div class="copyright">
+        © 2026 Turtle Connect. All Rights Reserved.
+    </div>
 
-        <p class="copyright">
-            © 2026 Turtle Connect. All Rights Reserved.
-        </p>
-
-    </footer>
+</footer>
 
 
-    <script src="script.js"></script>
+<script src="script.js?v=2"></script>
 
 </body>
 </html>
