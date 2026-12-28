@@ -1,5 +1,3 @@
-/* GENERAL */
-
 * {
     margin: 0;
     padding: 0;
@@ -11,7 +9,7 @@ html {
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     background: #ffffff;
     color: #171717;
 }
@@ -19,29 +17,31 @@ body {
 
 /* HEADER */
 
-header {
+.header {
+    width: 100%;
     background: #111111;
-    padding: 20px 7%;
+    border-bottom: 1px solid #292929;
 }
 
 .navbar {
+    max-width: 1250px;
+    margin: auto;
+    padding: 20px 25px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
 }
 
-.logo,
-.footer-logo {
+.logo {
     color: #ffffff;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 800;
     text-decoration: none;
-    letter-spacing: -1px;
+    white-space: nowrap;
 }
 
-.logo span,
-.footer-logo span {
-    color: #ff7a00;
+.logo span {
+    color: #ff7900;
 }
 
 .nav-links {
@@ -51,34 +51,30 @@ header {
 
 .nav-links a,
 .login {
-    color: #ffffff;
+    color: #dddddd;
     text-decoration: none;
     font-size: 14px;
 }
 
 .nav-links a:hover,
 .login:hover {
-    color: #ff7a00;
+    color: #ff7900;
 }
 
-.nav-buttons {
+.nav-actions {
     display: flex;
     align-items: center;
     gap: 22px;
 }
 
 .register {
-    background: #ff7a00;
-    color: #ffffff;
-    padding: 12px 22px;
+    background: #ff7900;
+    color: white;
     text-decoration: none;
+    padding: 12px 22px;
     border-radius: 5px;
     font-size: 14px;
     font-weight: bold;
-}
-
-.register:hover {
-    background: #e66d00;
 }
 
 
@@ -87,37 +83,39 @@ header {
 .hero {
     background: #111111;
     color: white;
-    padding: 105px 7% 115px;
+    padding: 95px 25px 100px;
 }
 
 .hero-content {
-    max-width: 750px;
+    max-width: 1150px;
+    margin: auto;
 }
 
-.tagline {
-    color: #ff7a00;
-    font-size: 12px;
+.eyebrow {
+    color: #ff7900;
+    font-size: 13px;
     font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 6vw, 72px);
-    line-height: 1.12;
+    letter-spacing: 2px;
     margin-bottom: 22px;
 }
 
-.hero h1 span {
-    color: #ff7a00;
+.hero h1 {
+    font-size: clamp(42px, 6vw, 70px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+    letter-spacing: -2px;
 }
 
-.hero-description {
-    color: #bdbdbd;
+.hero h1 span {
+    color: #ff7900;
+}
+
+.hero-content > p {
+    color: #bcbcbc;
     font-size: 16px;
     line-height: 1.7;
-    max-width: 480px;
-    margin-bottom: 35px;
+    max-width: 500px;
+    margin-bottom: 30px;
 }
 
 
@@ -125,9 +123,9 @@ header {
 
 .search-box {
     display: flex;
-    max-width: 570px;
-    background: #ffffff;
-    padding: 7px;
+    max-width: 560px;
+    background: white;
+    padding: 6px;
     border-radius: 6px;
 }
 
@@ -142,9 +140,9 @@ header {
 
 .search-box button {
     border: none;
-    background: #ff7a00;
+    background: #ff7900;
     color: white;
-    padding: 0 27px;
+    padding: 0 25px;
     border-radius: 4px;
     font-weight: bold;
     cursor: pointer;
@@ -154,55 +152,63 @@ header {
 /* SERVICES */
 
 .services {
-    padding: 85px 7%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 75px 25px;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 45px;
+    margin-bottom: 38px;
 }
 
-.section-heading p {
-    color: #ff7a00;
-    font-weight: bold;
+.section-heading span,
+.connect-label {
+    color: #ff7900;
     font-size: 12px;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
 
 .section-heading h2 {
-    font-size: 36px;
-    margin-bottom: 12px;
+    font-size: 34px;
+    margin: 10px 0;
 }
 
-.section-heading span {
+.section-heading p {
     color: #777777;
     font-size: 14px;
 }
 
 .service-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
 }
 
 .service-card {
-    padding: 30px 20px;
-    border: 1px solid #eeeeee;
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-decoration: none;
+    color: #171717;
+    border: 1px solid #e8e8e8;
     border-radius: 7px;
-    text-align: center;
+    background: white;
     transition: 0.2s ease;
-    cursor: pointer;
 }
 
 .service-card:hover {
-    border-color: #ff7a00;
+    border-color: #ff7900;
     transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
 }
 
 .service-icon {
     font-size: 32px;
-    margin-bottom: 18px;
 }
 
 .service-card h3 {
@@ -214,78 +220,80 @@ header {
 /* CONNECT */
 
 .connect {
-    background: #f5f5f5;
-    text-align: center;
-    padding: 75px 7%;
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    padding: 40px;
+    background: #f4f4f4;
+    border-radius: 10px;
+}
+
+.connect-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
 }
 
 .connect h2 {
-    font-size: 34px;
-    margin-bottom: 15px;
+    font-size: 30px;
+    margin: 10px 0;
 }
 
 .connect p {
     color: #777777;
-    font-size: 15px;
-    line-height: 1.7;
-    margin-bottom: 30px;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 480px;
 }
 
-.connect-buttons {
+.connect-actions {
     display: flex;
-    justify-content: center;
-    gap: 15px;
+    align-items: center;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
-.outline-button {
-    border: 1px solid #222222;
-    color: #222222;
-    padding: 12px 22px;
+.provider-button {
+    color: #171717;
+    border: 1px solid #171717;
+    padding: 12px 20px;
     border-radius: 5px;
     text-decoration: none;
     font-size: 14px;
     font-weight: bold;
 }
 
-.outline-button:hover {
-    background: #222222;
-    color: white;
-}
-
 
 /* FOOTER */
 
-footer {
+.footer {
     background: #111111;
     color: white;
-    padding: 40px 7%;
+    padding: 35px 25px;
     text-align: center;
 }
 
-.footer-logo {
-    margin-bottom: 15px;
-}
-
-footer p {
+.footer p {
     color: #aaaaaa;
     font-size: 13px;
-    margin-bottom: 12px;
+    margin-top: 12px;
 }
 
 .copyright {
-    margin-top: 25px;
     border-top: 1px solid #333333;
+    margin-top: 25px;
     padding-top: 20px;
+    color: #888888;
+    font-size: 12px;
 }
 
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
 @media (max-width: 768px) {
 
-    header {
-        padding: 18px 5%;
+    .navbar {
+        padding: 18px 15px;
     }
 
     .nav-links {
@@ -293,10 +301,10 @@ footer p {
     }
 
     .logo {
-        font-size: 18px;
+        font-size: 17px;
     }
 
-    .nav-buttons {
+    .nav-actions {
         gap: 12px;
     }
 
@@ -310,24 +318,34 @@ footer p {
     }
 
     .hero {
-        padding: 80px 6%;
+        padding: 75px 20px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .services {
+        padding: 60px 15px;
     }
 
     .service-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
 
     .service-card {
-        padding: 25px 10px;
+        min-height: 125px;
     }
 
-    .section-heading h2 {
-        font-size: 29px;
+    .connect {
+        margin: 0 15px 40px;
+        padding: 30px 20px;
     }
 
-    .connect h2 {
-        font-size: 27px;
+    .connect-content {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
 }
@@ -335,11 +353,11 @@ footer p {
 @media (max-width: 380px) {
 
     .logo {
-        font-size: 15px;
+        font-size: 14px;
     }
 
-    .service-grid {
-        gap: 8px;
+    .hero h1 {
+        font-size: 39px;
     }
 
     .search-box button {
