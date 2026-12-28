@@ -14,7 +14,6 @@ body {
     color: #171717;
 }
 
-
 /* HEADER */
 
 .header {
@@ -67,16 +66,26 @@ body {
     gap: 22px;
 }
 
+.login,
+.register {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
 .register {
     background: #ff7900;
     color: white;
-    text-decoration: none;
     padding: 12px 22px;
     border-radius: 5px;
     font-size: 14px;
     font-weight: bold;
 }
 
+.register:hover,
+.search-box button:hover {
+    background: #e66d00;
+}
 
 /* HERO */
 
@@ -118,7 +127,6 @@ body {
     margin-bottom: 30px;
 }
 
-
 /* SEARCH */
 
 .search-box {
@@ -147,7 +155,6 @@ body {
     font-weight: bold;
     cursor: pointer;
 }
-
 
 /* SERVICES */
 
@@ -216,7 +223,6 @@ body {
     font-weight: 600;
 }
 
-
 /* CONNECT */
 
 .connect {
@@ -243,227 +249,4 @@ body {
     color: #777777;
     font-size: 14px;
     line-height: 1.6;
-    max-width: 480px;
-}
-
-.connect-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.provider-button {
-    color: #171717;
-    border: 1px solid #171717;
-    padding: 12px 20px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-
-/* FOOTER */
-
-.footer {
-    background: #111111;
-    color: white;
-    padding: 35px 25px;
-    text-align: center;
-}
-
-.footer p {
-    color: #aaaaaa;
-    font-size: 13px;
-    margin-top: 12px;
-}
-
-.copyright {
-    border-top: 1px solid #333333;
-    margin-top: 25px;
-    padding-top: 20px;
-    color: #888888;
-    font-size: 12px;
-}
-
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-
-    .navbar {
-        padding: 18px 15px;
-    }
-
-    .nav-links {
-        display: none;
-    }
-
-    .logo {
-        font-size: 17px;
-    }
-
-    .nav-actions {
-        gap: 12px;
-    }
-
-    .login {
-        font-size: 12px;
-    }
-
-    .register {
-        padding: 10px 13px;
-        font-size: 12px;
-    }
-
-    .hero {
-        padding: 75px 20px;
-    }
-
-    .hero h1 {
-        font-size: 46px;
-    }
-
-    .services {
-        padding: 60px 15px;
-    }
-
-    .service-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .service-card {
-        min-height: 125px;
-    }
-
-    .connect {
-        margin: 0 15px 40px;
-        padding: 30px 20px;
-    }
-
-    .connect-content {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-}
-
-@media (max-width: 380px) {
-
-    .logo {
-        font-size: 14px;
-    }
-
-    .hero h1 {
-        font-size: 39px;
-    }
-
-    .search-box button {
-        padding: 0 15px;
-    }
-
-}
-/* REGISTER MODAL */
-
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.modal-content {
-    position: relative;
-    background: #ffffff;
-    width: 100%;
-    max-width: 520px;
-    padding: 40px;
-    border-radius: 12px;
-    text-align: center;
-    animation: popup 0.25s ease;
-}
-
-.modal-content h2 {
-    font-size: 28px;
-    margin: 12px 0;
-}
-
-.modal-content > p {
-    color: #777;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-.close-modal {
-    position: absolute;
-    top: 12px;
-    right: 18px;
-    border: none;
-    background: none;
-    font-size: 30px;
-    cursor: pointer;
-    color: #555;
-}
-
-.role-options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-
-.role-card {
-    background: #ffffff;
-    border: 1px solid #e5e5e5;
-    border-radius: 9px;
-    padding: 25px 15px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.role-card:hover {
-    border-color: #ff7900;
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.07);
-}
-
-.role-card span {
-    font-size: 35px;
-}
-
-.role-card h3 {
-    font-size: 15px;
-    margin: 12px 0 8px;
-}
-
-.role-card p {
-    font-size: 12px;
-    color: #777;
-    line-height: 1.5;
-}
-
-@keyframes popup {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@media (max-width: 480px) {
-    .modal-content {
-        padding: 35px 20px;
-    }
-
-    .role-options {
-        grid-template-columns: 1fr;
-    }
-}
+    max
