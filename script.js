@@ -1,37 +1,35 @@
-// TURTLE CONNECT
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    // SEARCH FUNCTION
+    const input = document.getElementById("serviceSearch");
+    const button = document.getElementById("searchButton");
+    const cards = document.querySelectorAll(".service-card");
 
-    const searchInput = document.querySelector(".search-box input");
-    const searchButton = document.querySelector(".search-box button");
+    function searchService() {
 
-    searchButton.addEventListener("click", function () {
+        const value = input.value.trim().toLowerCase();
 
-        const searchValue = searchInput.value.trim();
-
-        if (searchValue === "") {
+        if (!value) {
             alert("Please enter a service name.");
+            input.focus();
             return;
         }
 
-        const services = document.querySelectorAll(".service-card");
-
         let found = false;
 
-        services.forEach(function (service) {
+        cards.forEach(function (card) {
 
-            const serviceName = service.querySelector("h3").textContent.toLowerCase();
+            const name = card.querySelector("h3")
+                .textContent.toLowerCase();
 
-            if (serviceName.includes(searchValue.toLowerCase())) {
-                service.scrollIntoView({
+            if (name.includes(value)) {
+
+                card.scrollIntoView({
                     behavior: "smooth",
                     block: "center"
                 });
 
-                service.style.borderColor = "#ff7a00";
                 found = true;
+
             }
 
         });
@@ -40,31 +38,15 @@ document.addEventListener("DOMContentLoaded", function () {
             alert("Service not found. Please try another service.");
         }
 
-    });
+    }
 
+    button.addEventListener("click", searchService);
 
-    // ENTER KEY SEARCH
-
-    searchInput.addEventListener("keypress", function (event) {
+    input.addEventListener("keydown", function (event) {
 
         if (event.key === "Enter") {
-            searchButton.click();
+            searchService();
         }
-
-    });
-
-
-    // SERVICE CARD CLICK
-
-    document.querySelectorAll(".service-card").forEach(function (card) {
-
-        card.addEventListener("click", function () {
-
-            const serviceName = card.querySelector("h3").textContent;
-
-            alert("You selected: " + serviceName);
-
-        });
 
     });
 
